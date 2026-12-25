@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent25d.local/schemas/review.schema.json",
+  "title": "Agent25D Pro Visual Review Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "shot_id",
+    "project_id",
+    "frame_range",
+    "evidence_images",
+    "scores",
+    "weighted_score",
+    "blockers",
+    "status",
+    "human_confirmation",
+    "reviewer",
+    "issues"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 2
+    },
+    "shot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "evidence_images": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drawing_line",
+        "motion_acting",
+        "camera_space",
+        "vfx_lighting",
+        "continuity",
+        "sound_rhythm"
+      ],
+      "properties": {
+        "drawing_line": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "motion_acting": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "camera_space": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "vfx_lighting": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "continuity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "sound_rhythm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "weighted_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "pending"
+      ]
+    },
+    "human_confirmation": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "rejected"
+      ]
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "frame",
+          "issue_type",
+          "severity",
+          "root_cause",
+          "fix_suggestion"
+        ],
+        "properties": {
+          "frame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "issue_type": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor",
+              "info"
+            ]
+          },
+          "root_cause": {
+            "type": "string"
+          },
+          "fix_suggestion": {
+            "type": "string"
+          },
+          "related_asset": {
+            "type": "string"
+          },
+          "regression_check": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "human_confirmation": {
+            "const": "confirmed"
+          }
+        }
+      }
+    }
+  ]
+}

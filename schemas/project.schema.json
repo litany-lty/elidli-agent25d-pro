@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent25d.local/schemas/project.schema.json",
+  "title": "Agent25D Pro v2 Project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "title", "fps", "resolution", "total_frames", "shots"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 2 },
+    "project_id": { "type": "string", "pattern": "^[a-z0-9_\\-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "fps": { "type": "integer", "enum": [24] },
+    "resolution": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 128 }
+    },
+    "total_frames": { "type": "integer", "minimum": 1 },
+    "style_board": { "type": "string" },
+    "music_bed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset"],
+      "properties": {
+        "asset": { "type": "string", "pattern": "^[a-z0-9_]+@[0-9]+$" },
+        "gain_db": { "type": "number", "minimum": -40.0, "maximum": 6.0 }
+      }
+    },
+    "ambience_bed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset"],
+      "properties": {
+        "asset": { "type": "string", "pattern": "^[a-z0-9_]+@[0-9]+$" },
+        "gain_db": { "type": "number", "minimum": -40.0, "maximum": 6.0 }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "start", "end_exclusive"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+          "path": { "type": "string", "minLength": 1 },
+          "start": { "type": "integer", "minimum": 0 },
+          "end_exclusive": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

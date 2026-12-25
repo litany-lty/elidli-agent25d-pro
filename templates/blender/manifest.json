@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "id": "shot_base@1",
+  "type": "template",
+  "version": 1,
+  "path": "templates/blender/shot_base.blend",
+  "sha256": "fbca00d890a2cc157a08e3c48b4391dfcb3d2bf075f04aa6c2d78c37ed2fd901",
+  "author": "Agent25D Pro Original",
+  "source": "build_templates.py",
+  "license": "CC0-1.0",
+  "engine_compat": "blender>=5.3,<6.0",
+  "thumbnail": "",
+  "status": "approved",
+  "dependencies": [],
+  "metadata": {
+    "description": "Base Eevee AgX + CompositorNodeTree scene template"
+  }
+}
